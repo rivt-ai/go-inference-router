@@ -28,8 +28,7 @@ jobs:
 
       # Two expensive compiles per run: the upstream linter, and the custom
       # build that links the goclocbudget plugin into it. Neither output can
-      # change unless .custom-gcl.yml does, since that file pins both the
-      # golangci-lint version and the plugin version.
+      # change unless .custom-gcl.yml (pins linter + plugin) or go.mod (pins Go) does.
       - name: Cache golangci-lint binaries
         id: lint-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -37,7 +36,7 @@ jobs:
           path: |
             ~/go/bin/golangci-lint
             custom-golangci-lint
-          key: golangci-${{ runner.os }}-${{ hashFiles('.custom-gcl.yml') }}
+          key: golangci-${{ runner.os }}-${{ hashFiles('.custom-gcl.yml', 'go.mod') }}
 
       - name: Install golangci-lint
         if: steps.lint-cache.outputs.cache-hit != 'true'

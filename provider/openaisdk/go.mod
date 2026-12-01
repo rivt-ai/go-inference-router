@@ -5,7 +5,7 @@ module github.com/rivt-ai/go-inference-router/provider/openaisdk
 
 go 1.26.0
 
-toolchain go1.26.9
+toolchain go1.26.11
 
 require (
 	github.com/openai/openai-go v1.12.0

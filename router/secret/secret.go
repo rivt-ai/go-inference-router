@@ -347,7 +347,7 @@ func LoadOrCreateIdentity(chain Keychain, fallbackPath, storePath string) (*age.
 	if !errors.Is(err, ErrNotFound) {
 		return nil, err
 	}
-	identity, err := age.GenerateX25519Identity()
+	identity, err := age.GenerateX25519Identity() //nolint:staticcheck // deprecated in age 1.4 (not post-quantum); a new key type would not open existing stores
 	if err != nil {
 		return nil, err
 	}
@@ -371,7 +371,7 @@ func fallbackIdentity(path, storePath string, identity *age.X25519Identity) (*ag
 	}
 	if identity == nil {
 		var err error
-		identity, err = age.GenerateX25519Identity()
+		identity, err = age.GenerateX25519Identity() //nolint:staticcheck // deprecated in age 1.4 (not post-quantum); a new key type would not open existing stores
 		if err != nil {
 			return nil, err
 		}

@@ -20,6 +20,12 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # sigstore-go 1.4 requires Go 1.27, which would raise the go directive of
+    # every module here and so of everyone importing them. Remove this entry
+    # when the repo moves to Go 1.27.
+    ignore:
+      - dependency-name: github.com/sigstore/sigstore-go
+        versions: [">= 1.4.0"]
     groups:
       go-dependencies:
         patterns: ["*"]

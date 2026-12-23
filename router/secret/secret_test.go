@@ -42,7 +42,7 @@ func TestResolverSupportsReferencesWithoutLeakingPlaintext(t *testing.T) {
 	if err := os.WriteFile(file, []byte("from-file\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	identity, err := age.GenerateX25519Identity()
+	identity, err := age.GenerateX25519Identity() //nolint:staticcheck // deprecated in age 1.4; the key type the store generates
 	if err != nil {
 		t.Fatal(err)
 	}
